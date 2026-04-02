@@ -1,3 +1,4 @@
+import streamlit as st
 import faiss
 import pickle
 import os
@@ -9,7 +10,7 @@ CHUNKS_PATH = "vectorstore/chunks.pkl"
 
 embedder = SentenceTransformer("all-MiniLM-L6-v2")
 
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+client = Groq(api_key=st.secrets["GROQ_API_KEY"])
 
 # client = Groq(api_key="YOUR_GROQ_API_KEY")
 def ask_question(question: str) -> str:
